@@ -1,7 +1,7 @@
 import os
 import asyncio
 import subprocess
-from aiogram import Bot, Dispatcher, types
+from aiogram import Bot, Dispatcher, types, F
 from aiogram.filters import Command
 
 TOKEN = os.getenv("BOT_TOKEN")
@@ -12,7 +12,7 @@ dp = Dispatcher()
 async def start(msg: types.Message):
     await msg.answer("سلام! ویدیو یا آهنگ بفرست تا کم‌حجمش کنم")
 
-@dp.message(types.ContentType.VIDEO | types.ContentType.AUDIO | types.ContentType.DOCUMENT | types.ContentType.VOICE)
+@dp.message(F.video | F.document | F.audio | F.voice)
 async def compress(msg: types.Message):
     await msg.answer("دارم دانلود میکنم... صبر کن")
     try:
