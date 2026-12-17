@@ -5,7 +5,7 @@ from aiogram import Bot, Dispatcher, types, F
 from aiogram.filters import Command
 
 TOKEN = os.getenv("BOT_TOKEN")
-bot = Bot(token=TOKEN), base_url="https://renewed-mindfulness-production.up.railway.app/bot"
+bot = Bot(token=TOKEN, base_url="https://renewed-mindfulness-production.up.railway.app/bot")
 dp = Dispatcher()
 
 @dp.message(Command("start"))
